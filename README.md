@@ -16,6 +16,6 @@ To learn opengl and c++ I truly recomend The Cherno youtube chanel. This code wa
 https://www.youtube.com/channel/UCQ-W1KE9EYfdxhL6S4twUNw
 
 Future works:
-Abstract the Robot arm to pace more than one robot on the screen. (TAB will change the current robot arm)
+Abstract the Robot arm to place more than one robot on the screen. (TAB will change the current robot arm)
 Hold box algorithm needs some change to pick the box while it is angled.
 This algorithm will be linked to the eletronic repository (https://github.com/brunosdlima/Eletronics/tree/main/Servo)
