@@ -16,12 +16,6 @@ To learn opengl and c++ I truly recomend The Cherno youtube chanel. This code wa
 https://www.youtube.com/channel/UCQ-W1KE9EYfdxhL6S4twUNw
 
 Future works:
-Abstract the Robot arm to place more than one robot on the screen. (TAB will change the current robot arm)
+Abstract the Robot arm to pace more than one robot on the screen. (TAB will change the current robot arm)
 Hold box algorithm needs some change to pick the box while it is angled.
 This algorithm will be linked to the eletronic repository (https://github.com/brunosdlima/Eletronics/tree/main/Servo)
-
-## Robot-arm smoke tests
-
-The smoke-test project exercises the `Robot_arm` and `Box` model APIs directly; it does not automate keyboard input or verify OpenGL rendering. It covers robot movement and mirroring, box attachment, movement while carrying a box, release, and catching the released box again, checking the arm and box coordinates throughout. Building the smoke-test project also builds `BulaBot`.
-
-Build `RobotArmSmokeTests` in Visual Studio using an x64 configuration, then run `x64\Debug\RobotArmSmokeTests.exe` (or the matching x64 configuration output). The test runner opens the Bula Bot Scene window and runs the model smoke tests while it remains open; close the scene window when finished. The solution is x64-only because the bundled GLFW library is x64. The test project is also included in `BulaBot.sln`.
