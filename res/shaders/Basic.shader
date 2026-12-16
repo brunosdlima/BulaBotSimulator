@@ -1,5 +1,5 @@
 #shader vertex
-#version 330 core //select the version of the API
+#version 330 core
 layout(location = 0) in vec4 position;
 layout(location = 1) in vec2 texCoord;
 
@@ -17,18 +17,18 @@ void main()
 //************************************************************************************************************************
 
 
-#shader fragmentation
-#version 330 core //select the version of the API
+#shader fragment
+#version 330 core
 
 layout(location = 0) out vec4 color;
 
 in vec2 v_TexCoord;
 
-uniform sampler2D u_Texture;
-uniform vec4 u_color = { 0.0, 0.0, 1.0, 1.0 }; // Initialize the uniforme variable as blue
+uniform sampler2D u_texture;
+uniform vec4 u_color;
 
 void main()
 {
-	vec4 texColor = texture(u_Texture, v_TexCoord);
-	color = texColor; //Gives the color for te current body
+	vec4 texColor = texture(u_texture, v_TexCoord);
+	color = texColor * u_color; //Gives the color for te current body
 };

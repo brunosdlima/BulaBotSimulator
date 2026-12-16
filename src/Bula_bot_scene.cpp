@@ -19,8 +19,10 @@
 #include "imgui/imgui_impl_glfw_gl3.h"
 #include "Bula_bot_parts.h"
 
-static void GL_Check_Error(int line) { //This function has to be placed in the line below the one that it is being checked
-    //Care must be taken because if it has errors before the current function being analysed it will show a random error untill all of them are solved
+/// Checks OpenGL error state and reports accumulated errors at the supplied source line.
+/// Call this immediately after the OpenGL operation that should be diagnosed.
+static void GL_Check_Error(int line) {
+    // Errors remain accumulated, so a reported line may follow earlier operations that failed.
     while (GLenum error = glGetError()) {
         std::cout << "An error has been found in line " << line -1 << " or before: \n" << "Error in open GL(" << error << ")\n" << "Press enter to continue!" << std::endl;
         std::cin.get();
@@ -29,12 +31,14 @@ static void GL_Check_Error(int line) { //This function has to be placed in the l
 }
 float scrol_xoffset_global = 0;
 float scrol_yoffset_global = 0;
+/// Stores horizontal and vertical mouse-wheel offsets for use by the rendering loop.
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
 {
     scrol_xoffset_global = xoffset;
     scrol_yoffset_global  = yoffset;
 }
 
+/// Initializes the scene, handling, ImGui controls, textures, and the render loop.
 int main(void)
 {
     GLFWwindow* window;

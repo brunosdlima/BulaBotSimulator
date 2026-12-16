@@ -1,0 +1,15 @@
+.vs/
+**/Debug/
+**/Release/
+**/x64/
+*.suo
+*.user
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.iobj
+*.ipdb
+*.recipe
+*.tlog/
+*.lastbuildstate
