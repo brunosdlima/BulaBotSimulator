@@ -4,6 +4,23 @@ A video for the simulation illustrating how it works is available in the main fo
 
 The software was developed in Visual Studio with C++ and openGL.
 
+## Build and run in Visual Studio Code
+
+Open this folder in VS Code, then choose **Terminal > New Terminal**. In the PowerShell terminal, run:
+
+```powershell
+Set-Location 'C:\Users\bruno\Downloads\BulaBotSimulator-d7ddaae61a7e8e8ff483be7718ee237fd929d6e5'
+
+& 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe' `
+  .\BulaBot.sln /m /t:Build /p:Configuration=Debug /p:Platform=x64
+
+if ($LASTEXITCODE -eq 0) {
+    Start-Process .\x64\Debug\BulaBot.exe -WorkingDirectory (Get-Location).Path
+}
+```
+
+The executable is created at `x64\Debug\BulaBot.exe`. Run it with the project folder as its working directory so it can find the scene assets. The MSBuild path above is specific to the Visual Studio installation on this machine; adjust it if Visual Studio is installed elsewhere.
+
 Hold Shift left and press arrow keys to move the robot.
 Press Crtl to open/close the grip.
 Press Alt left to mirror the robot.
