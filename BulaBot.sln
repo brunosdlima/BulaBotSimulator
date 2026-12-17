@@ -5,6 +5,8 @@ VisualStudioVersion = 16.0.31129.286
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BulaBot", "BulaBot.vcxproj", "{AD5C3622-D6AB-408A-B78B-CF3EA2ED9C0D}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SmokeTests", "SmokeTests.vcxproj", "{7C4A90E1-22D5-4D13-9A8A-67F2A1CE4B21}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -21,6 +23,10 @@ Global
 		{AD5C3622-D6AB-408A-B78B-CF3EA2ED9C0D}.Release|x64.Build.0 = Release|x64
 		{AD5C3622-D6AB-408A-B78B-CF3EA2ED9C0D}.Release|x86.ActiveCfg = Release|Win32
 		{AD5C3622-D6AB-408A-B78B-CF3EA2ED9C0D}.Release|x86.Build.0 = Release|Win32
+		{7C4A90E1-22D5-4D13-9A8A-67F2A1CE4B21}.Debug|x64.ActiveCfg = Debug|x64
+		{7C4A90E1-22D5-4D13-9A8A-67F2A1CE4B21}.Debug|x64.Build.0 = Debug|x64
+		{7C4A90E1-22D5-4D13-9A8A-67F2A1CE4B21}.Release|x64.ActiveCfg = Release|x64
+		{7C4A90E1-22D5-4D13-9A8A-67F2A1CE4B21}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

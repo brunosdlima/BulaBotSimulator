@@ -1,0 +1,380 @@
+[move-arm-right]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[move-arm-left]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[move-arm-up]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[move-arm-down]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[mirror]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[tilt-right]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+-13.3974
+-13.3974
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[tilt-left]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+-13.3974
+-13.3974
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[mirror-then-tilt]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+-13.3974
+-13.3974
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[tilt-then-mirror]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+-13.3974
+-13.3974
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+
+[grip-toggle]
+4.6.0 Compatibility Profile Context 26.1.1.251211
+-13.3974
+-13.3974
+Index was destructed
+Vertex was destructed
+Box was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Robot arm was destructed 
+Grip was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Triangle was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Four bar mechanism was destructed
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+Point was destructed 
+

@@ -13,3 +13,7 @@
 *.recipe
 *.tlog/
 *.lastbuildstate
+test-results/SmokeTests.last-run.txt
+test-results/*.bmp
+test-results/SmokeTests.last-run.txt
+test-results/*.bmp
