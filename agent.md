@@ -1,9 +1,10 @@
 # Agent instructions
 
 - Before modifying this file, read its full contents first.
-- After every code change, build `BulaBot.sln` successfully using the `Debug` configuration and `x64` platform, then launch `x64\Debug\BulaBot.exe` from the repository root.
-- Verify that the simulator window opens and the robot scene is rendered. If either check cannot be completed, report that clearly instead of claiming verification.
-- Never commit or push changes unless that visual verification succeeds. If verification cannot be completed or fails, leave changes uncommitted and report the limitation.
+- Before every commit or push, perform both of the following checks:
+  1. Build `BulaBot.sln` successfully using the `Debug` configuration and `x64` platform.
+  2. Launch `x64\Debug\BulaBot.exe` from the repository root, verify that the simulator window opens, and verify that the robot scene is rendered.
+- Never commit or push unless both checks succeed. If the build fails or visual verification is incomplete, leave all changes uncommitted and report the limitation clearly.
 - To build the solution: Choose Terminal > New Terminal. In the PowerShell terminal, run:
 
 Set-Location (git rev-parse --show-toplevel)
