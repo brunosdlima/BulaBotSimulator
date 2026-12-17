@@ -8,7 +8,7 @@
 #include <string>
 #include <sstream>
 #include <math.h>
-//#include <chrono>
+#include <chrono>
 #include <thread>
 #include <vector>
 
@@ -35,9 +35,17 @@ void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
     scrol_yoffset_global  = yoffset;
 }
 
-int main(void)
+int main(int argc, char* argv[])
 {
     GLFWwindow* window;
+    std::string smokeTestName;
+    for (int argumentIndex = 1; argumentIndex < argc; ++argumentIndex) {
+        const std::string argument = argv[argumentIndex];
+        const std::string prefix = "--smoke-test=";
+        if (argument.rfind(prefix, 0) == 0) {
+            smokeTestName = argument.substr(prefix.size());
+        }
+    }
 
     /* Initialize the library */
     if (!glfwInit())
@@ -193,6 +201,7 @@ int main(void)
     Input input(window);
 
     glfwSetScrollCallback(window, scroll_callback);
+    const auto smokeTestStartedAt = std::chrono::steady_clock::now();
 
     /* Loop until the user closes the window */
     while (!glfwWindowShouldClose(window))
@@ -668,6 +677,24 @@ int main(void)
             }
         }
         
+        if (!smokeTestName.empty()) {
+            const auto elapsedMilliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::steady_clock::now() - smokeTestStartedAt).count();
+            if (elapsedMilliseconds < 3000) {
+                ImGui::SetNextWindowPos(ImVec2(resolution * 0.5f, resolution * 0.12f),
+                                        0, ImVec2(0.5f, 0.5f));
+                ImGui::SetNextWindowSize(ImVec2(500.0f, 85.0f));
+                ImGui::Begin("SmokeTestName", nullptr,
+                             ImGuiWindowFlags_NoTitleBar |
+                             ImGuiWindowFlags_NoResize |
+                             ImGuiWindowFlags_NoMove |
+                             ImGuiWindowFlags_NoSavedSettings);
+                ImGui::Text("Smoke Test:");
+                ImGui::Text("%s", smokeTestName.c_str());
+                ImGui::End();
+            }
+        }
+
         ImGui::Render();
         ImGui_ImplGlfwGL3_RenderDrawData(ImGui::GetDrawData());
 
