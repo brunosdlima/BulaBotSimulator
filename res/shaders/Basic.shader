@@ -11,7 +11,7 @@ void main()
 {
 	gl_Position = u_MVP * position; //Give the positions of the current triangle vertex
 	v_TexCoord = texCoord;
-};
+}
 
 
 //************************************************************************************************************************
@@ -31,4 +31,4 @@ void main()
 {
 	vec4 texColor = texture(u_texture, v_TexCoord);
 	color = texColor * u_color; //Gives the color for te current body
-};
+}

@@ -1,11 +1,54 @@
 #pragma once
 #include <GL/glew.h>
+#include <windows.h>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
+#include <sstream>
 #include <unordered_map>
 #include <vector>
 
 #include "glm/glm.hpp"
 #include "stb_image/stb_image.h"
+
+inline std::string ResolveAssetPath(const std::string& path) {
+   namespace fs = std::filesystem;
+
+   const fs::path input(path);
+   if (input.is_absolute() && fs::exists(input)) {
+      return input.string();
+   }
+   if (fs::exists(input)) {
+      return input.string();
+   }
+
+   std::error_code error;
+   fs::path executableDirectory;
+   char executablePath[MAX_PATH] = {};
+   if (GetModuleFileNameA(nullptr, executablePath, MAX_PATH) != 0) {
+      executableDirectory = fs::path(executablePath).parent_path();
+   }
+
+   fs::path searchDirectory = executableDirectory;
+   for (int level = 0; level < 6 && !searchDirectory.empty(); ++level) {
+      fs::path candidate = searchDirectory / input;
+      if (fs::exists(candidate, error)) {
+         return fs::absolute(candidate, error).string();
+      }
+      searchDirectory = searchDirectory.parent_path();
+   }
+
+   searchDirectory = fs::current_path(error);
+   for (int level = 0; level < 6 && !searchDirectory.empty(); ++level) {
+      fs::path candidate = searchDirectory / input;
+      if (fs::exists(candidate, error)) {
+         return fs::absolute(candidate, error).string();
+      }
+      searchDirectory = searchDirectory.parent_path();
+   }
+
+   return path;
+}
 
 class VertexBuffer {
 private:
@@ -127,10 +170,10 @@ public:
       std::cout << "Index was destructed" << std::endl;
    };
    void Bind() const {
-      glBindBuffer(GL_ARRAY_BUFFER, m_RendererID);//Select this as an array, Select the current buffer for usage
+      glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_RendererID);
    };
    void Unbind() const {
-      glBindBuffer(GL_ARRAY_BUFFER, 0);//Select this as an array, Select the current buffer for usage
+      glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
    };
    inline unsigned int GetCount() const { return m_Count; };
 };
@@ -148,13 +191,17 @@ private:
    int GetUniformLocation(const std::string& name) {
       if (m_UniformLocationCache.find(name) != m_UniformLocationCache.end()) { return m_UniformLocationCache[name]; }
 
-      int location = glGetUniformLocation(m_RendererID, name.c_str()); //Get the location of the variable u_color to use in the next function
-      if (location == -1) std::cout << "Warning : uniform "<< name << " does not exists!!!" << std::endl;
-      return m_UniformLocationCache[name] = location;
+      int location = glGetUniformLocation(m_RendererID, name.c_str());
+      m_UniformLocationCache[name] = location;
       return location;
    }
    ShaderProgramSource ParseShader(const std::string filepath) { // This function reads the file and slipts it into different shaders
-      std::ifstream stream(filepath); //Used to store the path of the file
+      const std::string resolvedFilepath = ResolveAssetPath(filepath);
+      std::ifstream stream(resolvedFilepath); //Used to store the path of the file
+      if (!stream.is_open()) {
+         std::cerr << "Failed to open shader file: " << resolvedFilepath << std::endl;
+         return {};
+      }
       enum class shaderType {
          NONE = -1, VERTEX = 0, FRAGMENT = 1
       };
@@ -169,14 +216,27 @@ private:
             else if (line.find("fragment") != std::string::npos) { // Checking if the line contains #shader
                type = shaderType::FRAGMENT;
             }
+            else {
+               type = shaderType::NONE;
+            }
          }
-         else { // If the file is not setting up the type of the shader then it needs to be assigned to that shader
-            ss[(int)type] << line << "\n";
+         else if (type != shaderType::NONE) {
+            ss[static_cast<int>(type)] << line << "\n";
          }
+      }
+      if (ss[0].str().find("void main()") == std::string::npos) {
+         std::cerr << "Vertex shader is missing main(): " << filepath << std::endl;
+      }
+      if (ss[1].str().find("void main()") == std::string::npos) {
+         std::cerr << "Fragment shader is missing main(): " << filepath << std::endl;
       }
       return { ss[0].str(), ss[1].str() };
    }
    unsigned int compileShader(unsigned int type, const std::string& source) { // This function inputs a code into a shader
+      if (source.empty()) {
+         std::cerr << "Cannot compile empty shader source" << std::endl;
+         return 0;
+      }
       unsigned int id = glCreateShader(type); //Create a Shader and assign it to id
       const char* src = source.c_str(); //Go to the beggining of the source (argument of the function)
       glShaderSource(id, 1, &src, nullptr); //Shader, how many source codes, pointer to the actual pointer, length (null for the whole length of the string)
@@ -202,6 +262,12 @@ private:
       unsigned int program = glCreateProgram(); // Returns an unsigned integer
       unsigned int vs = compileShader(GL_VERTEX_SHADER, vertexShader); // Shader for the vertex
       unsigned int fs = compileShader(GL_FRAGMENT_SHADER, fragmentShader); // Shader for the fragment
+      if (vs == 0 || fs == 0) {
+         if (vs != 0) glDeleteShader(vs);
+         if (fs != 0) glDeleteShader(fs);
+         glDeleteProgram(program);
+         return 0;
+      }
       glAttachShader(program, vs); //Attach both shaders to current program in order to use it
       glAttachShader(program, fs); //Attach both shaders to current program in order to use it
       glLinkProgram(program);      //Program needs to be linked
@@ -215,6 +281,18 @@ public:
    Shader(const std::string& filepath) : m_filepath(filepath), m_RendererID(0) {
       ShaderProgramSource source = ParseShader(filepath); // Testing program
       m_RendererID = CreateShader(source.VertexSource, source.FragmentSource); // Assign the code to current shader
+      if (m_RendererID == 0) {
+         return;
+      }
+      GLint link_result = GL_FALSE;
+      glGetProgramiv(m_RendererID, GL_LINK_STATUS, &link_result);
+      if (link_result == GL_FALSE) {
+         GLint length = 0;
+         glGetProgramiv(m_RendererID, GL_INFO_LOG_LENGTH, &length);
+         std::vector<char> message(length > 0 ? length : 1);
+         glGetProgramInfoLog(m_RendererID, length, &length, message.data());
+         std::cerr << "Failed to link shader program: " << message.data() << std::endl;
+      }
    }
    ~Shader() {
       glDeleteProgram(m_RendererID);
@@ -229,16 +307,24 @@ public:
 
    //Set uniforms
    void setUniform1i(const std::string& name, int value) {
-      glUniform1i(GetUniformLocation(name), value);
+      Bind();
+      int location = GetUniformLocation(name);
+      if (location != -1) glUniform1i(location, value);
    }
    void setUniform1f(const std::string& name, float value) {
-      glUniform1f(GetUniformLocation(name), value);
+      Bind();
+      int location = GetUniformLocation(name);
+      if (location != -1) glUniform1f(location, value);
    }
    void setUniform4f(const std::string& name, float v0, float v1, float v2, float v3) {
-      glUniform4f(GetUniformLocation(name), v0, v1, v2, v3);
+      Bind();
+      int location = GetUniformLocation(name);
+      if (location != -1) glUniform4f(location, v0, v1, v2, v3);
    }
    void setUniformMat4f(const std::string& name, const glm::mat4& Matrix) {
-      glUniformMatrix4fv(GetUniformLocation(name), 1, GL_FALSE, &Matrix[0][0]); //the second argument asks ow many matrix we are passing as argument, The third argument is asking if the matrix needs to be transposed
+      Bind();
+      int location = GetUniformLocation(name);
+      if (location != -1) glUniformMatrix4fv(location, 1, GL_FALSE, &Matrix[0][0]);
    }
 };
 
@@ -271,7 +357,8 @@ private:
 public:
    Texture(const std::string& path) : m_RendererID(0), m_filepath(path), m_LocalBuffer(nullptr), m_Width(0), m_Height(0), m_BPP(0){
       stbi_set_flip_vertically_on_load(1); //Function to flip PNG image
-      m_LocalBuffer = stbi_load(path.c_str(), &m_Width, &m_Height, &m_BPP, 4);
+      m_filepath = ResolveAssetPath(path);
+      m_LocalBuffer = stbi_load(m_filepath.c_str(), &m_Width, &m_Height, &m_BPP, 4);
 
       glGenTextures(1, &m_RendererID);
       glBindTexture(GL_TEXTURE_2D, m_RendererID);
